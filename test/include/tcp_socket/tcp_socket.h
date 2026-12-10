@@ -29,7 +29,10 @@ public:
     void create();
     void connect(std::string_view host, uint16_t port);
 
+private:
     int send(const void* data, int len);
+    
+public:
     int send(std::string_view buf);
 
     int recv(void* buffer, int bufLen);

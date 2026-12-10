@@ -63,8 +63,10 @@ void TcpSocket::connect(std::string_view host, uint16_t port)
     hints.ai_protocol = IPPROTO_TCP;
 
     addrinfo* result = nullptr;
+    // string_view 不保证以 '\0' 结尾，先拷贝成 string 再取 c_str()
+    std::string hostStr(host);
     std::string portStr = std::to_string(port);
-    int ret = getaddrinfo(host.data(), portStr.c_str(), &hints, &result);
+    int ret = getaddrinfo(hostStr.c_str(), portStr.c_str(), &hints, &result);
     if (ret != 0)
     {
         throw std::runtime_error("getaddrinfo failed: " + std::to_string(ret));
