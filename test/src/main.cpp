@@ -4,6 +4,8 @@
 #include "gmock/gmock.h"
 #include "gtest/gtest.h"
 
+#include "tcp_socket.h"
+
 int main(int argc, char* argv[])
 {
     testing::InitGoogleTest(&argc, argv);
